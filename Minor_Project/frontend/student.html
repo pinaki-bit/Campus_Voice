@@ -112,7 +112,7 @@
         </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end;">
         <!-- Language Selector Pills -->
         <div style="display: flex; background: #e2e8f0; border-radius: 8px; padding: 3px;">
           <button type="button" onclick="setLanguage('en')" class="lang-btn" id="lang-en" style="border: none; background: #ffffff; color: #0d9488; font-weight: 700; font-size: 0.76rem; padding: 4px 10px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06);">EN</button>
@@ -129,7 +129,7 @@
         <!-- Quick Voice Button -->
         <button type="button" class="btn-primary btn-small" onclick="navigateTo('voice')">
           <i class="fa-solid fa-microphone"></i>
-          <span data-i18n="quick_voice_btn">Voice Assistant</span>
+          <span class="quick-voice-label" data-i18n="quick_voice_btn">Voice Assistant</span>
         </button>
 
         <!-- User Avatar Link -->
@@ -217,16 +217,16 @@
         </div>
 
         <!-- 2-Column Split: Recent Grievances & Urgent Notices Ticker -->
-        <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px;">
+        <div class="dash-split-grid">
           
           <!-- Recent Grievances Card -->
           <div class="clean-card" style="padding: 22px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
-              <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+              <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                 <i class="fa-solid fa-clock-rotate-left" style="color: #0d9488;"></i>
                 <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a;" data-i18n="recent_grievances_heading">Recent Campus Grievances</h3>
               </div>
-              <button type="button" class="btn-text" style="padding: 0; font-size: 0.82rem;" onclick="navigateTo('complaints')" data-i18n="view_all">View All &rarr;</button>
+              <button type="button" class="btn-text" style="padding: 0; font-size: 0.82rem; flex-shrink: 0;" onclick="navigateTo('complaints')" data-i18n="view_all">View All &rarr;</button>
             </div>
             <div id="dashRecentTickets" style="display: flex; flex-direction: column; gap: 10px;">
               <p style="color: #94a3b8; font-size: 0.84rem; text-align: center; padding: 20px 0;" data-i18n="loading_tickets">Loading tickets...</p>
@@ -235,12 +235,12 @@
 
           <!-- Urgent Notices Ticker Card -->
           <div class="clean-card" style="padding: 22px; border-left: 4px solid #0d9488;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
-              <div style="display: flex; align-items: center; gap: 8px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+              <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
                 <i class="fa-solid fa-bell" style="color: #0d9488;"></i>
                 <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: #0f172a;" data-i18n="urgent_circulars_heading">Urgent Circulars</h3>
               </div>
-              <button type="button" class="btn-text" style="padding: 0; font-size: 0.82rem;" onclick="navigateTo('notices')" data-i18n="all_notices">All Notices &rarr;</button>
+              <button type="button" class="btn-text" style="padding: 0; font-size: 0.82rem; flex-shrink: 0;" onclick="navigateTo('notices')" data-i18n="all_notices">All Notices &rarr;</button>
             </div>
             <div id="dashNoticesList" style="display: flex; flex-direction: column; gap: 10px;">
               <p style="color: #94a3b8; font-size: 0.84rem; text-align: center; padding: 20px 0;" data-i18n="loading_notices">Loading notices...</p>
@@ -258,8 +258,8 @@
         
         <div class="clean-card" style="overflow: hidden; display: flex; flex-direction: column;">
           <!-- Assistant Top Strip -->
-          <div style="padding: 14px 20px; background: #fafbfc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 8px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="padding: 14px 20px; background: #fafbfc; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <span class="portal-mark-sm">CV</span>
               <strong style="font-size: 0.92rem; color: #0f172a;" data-i18n="voice_panel_title">CampusVoice Conversational AI Assistant</strong>
               <span id="activeVoiceLangLabel" style="font-size: 0.72rem; font-weight: 700; background: #f0fdfa; color: #0d9488; border: 1px solid #ccfbf1; padding: 2px 8px; border-radius: 9999px;">Language: English</span>
@@ -283,7 +283,7 @@
           <div id="chatMessages" style="padding: 24px; min-height: 420px; max-height: 52vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: #ffffff;">
             <div style="display: flex; gap: 12px; align-items: flex-start;">
               <div class="portal-mark-sm" style="flex-shrink: 0; width: 34px; height: 34px; border-radius: 8px;">CV</div>
-              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; border-top-left-radius: 4px; padding: 16px; max-width: 600px; font-size: 0.88rem; line-height: 1.5;">
+              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; border-top-left-radius: 4px; padding: 16px; max-width: 600px; font-size: 0.88rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere;">
                 <p style="margin: 0 0 6px 0; font-weight: 800; color: #0f172a;" data-i18n="assistant_welcome_title">CampusVoice AI Assistant</p>
                 <p style="margin: 0; color: #475569;" data-i18n="assistant_welcome_body">Hello! You can report campus facility breakdowns, ask about academic schedules, or check the status of existing tickets. Speak using the microphone button or type below in English, Hindi, or Bengali.</p>
                 <p style="margin: 8px 0 0 0; font-size: 0.78rem; font-weight: 700; color: #0d9488;" data-i18n="assistant_welcome_cta">Click any suggestion chip above or tap the microphone below to begin.</p>
@@ -310,14 +310,14 @@
           </div>
 
           <!-- Bottom Voice & Text Input Strip -->
-          <div style="padding: 14px 20px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px;">
-            <button type="button" id="micBtn" style="width: 46px; height: 46px; border-radius: 12px; background: #0d9488; color: #ffffff; border: none; display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 2px 4px rgba(13,148,136,0.3); transition: all 0.15s ease;" title="Click to Speak">
+          <div style="padding: 12px 14px; background: #f8fafc; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px;">
+            <button type="button" id="micBtn" style="width: 44px; height: 44px; border-radius: 12px; background: #0d9488; color: #ffffff; border: none; display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0; box-shadow: 0 2px 4px rgba(13,148,136,0.3); transition: all 0.15s ease;" title="Click to Speak">
               <i class="fa-solid fa-microphone" id="micIcon"></i>
             </button>
-            <div style="flex: 1;">
-              <input type="text" id="queryInput" data-i18n-placeholder="query_placeholder" placeholder="Speak via microphone or type your message..." style="width: 100%; padding: 11px 16px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; color: #0f172a; outline: none; background: #ffffff;">
+            <div style="flex: 1; min-width: 0;">
+              <input type="text" id="queryInput" data-i18n-placeholder="query_placeholder" placeholder="Speak via microphone or type your message..." style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; color: #0f172a; outline: none; background: #ffffff;">
             </div>
-            <button type="button" id="sendBtn" class="btn-primary" style="padding: 11px 20px; border-radius: 10px; flex-shrink: 0;">
+            <button type="button" id="sendBtn" class="btn-primary" style="padding: 10px 16px; border-radius: 10px; flex-shrink: 0;">
               <span data-i18n="send_btn">Send</span>
               <i class="fa-solid fa-arrow-up" style="font-size: 0.78rem;"></i>
             </button>
@@ -331,8 +331,8 @@
       <!-- ============================================== -->
       <section id="section-register" class="hidden">
         
-        <div class="clean-card" style="padding: 28px; max-width: 780px; margin: 0 auto; background: #ffffff;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+        <div class="clean-card" style="padding: 24px; max-width: 780px; margin: 0 auto; background: #ffffff;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 10px;">
             <div>
               <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;" data-i18n="reg_heading">Register Campus Grievance</h3>
               <p style="margin: 2px 0 0 0; color: #64748b; font-size: 0.82rem;" data-i18n="reg_sub">Submit a maintenance work order or facility breakdown request</p>
@@ -349,9 +349,9 @@
             </div>
 
             <div>
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
                 <label style="margin: 0;" data-i18n="reg_desc_label">Detailed Problem Description *</label>
-                <button type="button" class="btn-text" style="padding: 0; font-size: 0.78rem;" onclick="runAiAutoDetect()">
+                <button type="button" class="btn-text" style="padding: 0; font-size: 0.78rem; text-align: left;" onclick="runAiAutoDetect()">
                   <i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b; margin-right: 4px;"></i>
                   <strong data-i18n="reg_ai_detect">AI Auto-Detect Category & Urgency</strong>
                 </button>
@@ -360,7 +360,7 @@
               <div id="aiDetectNotice" class="hidden" style="margin-top: 10px; padding: 12px; background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 10px; font-size: 0.82rem;"></div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="responsive-2col">
               <div>
                 <label data-i18n="reg_cat_label">Department / Category *</label>
                 <select id="manualCategory" required>
@@ -378,7 +378,7 @@
               </div>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="responsive-2col">
               <div>
                 <label data-i18n="reg_prio_label">Urgency Level</label>
                 <select id="manualPriority">
@@ -395,7 +395,7 @@
               </div>
             </div>
 
-            <div id="imagePreviewContainer" class="hidden" style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; align-items: center; gap: 14px;">
+            <div id="imagePreviewContainer" class="hidden" style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
               <img id="imagePreview" src="" alt="Attachment Preview" style="width: 58px; height: 58px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1;">
               <div>
                 <p id="previewFileName" style="margin: 0 0 4px 0; font-size: 0.82rem; font-weight: 700; color: #0f172a;">photo.jpg</p>
@@ -403,7 +403,7 @@
               </div>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap;">
               <button type="reset" class="btn-secondary" data-i18n="reset_btn">Reset</button>
               <button type="submit" id="submitComplaintBtn" class="btn-primary">
                 <i class="fa-solid fa-paper-plane"></i>
@@ -421,18 +421,18 @@
       <section id="section-complaints" class="hidden">
         
         <div class="clean-card" style="overflow: hidden;">
-          <div style="padding: 18px 24px; border-bottom: 1px solid var(--border); background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div style="padding: 18px 20px; border-bottom: 1px solid var(--border); background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div>
               <h3 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #0f172a;" data-i18n="my_comp_heading">My Registered Complaints</h3>
               <p style="margin: 2px 0 0 0; color: #64748b; font-size: 0.8rem;" data-i18n="my_comp_sub">Track live progress, technician inspections, and 5-stage timelines</p>
             </div>
 
             <!-- Filter Tabs -->
-            <div style="display: flex; background: #f1f5f9; border-radius: 8px; padding: 3px; gap: 2px;">
-              <button type="button" onclick="filterMyComplaints('All')" class="my-comp-tab" id="tab-all" style="border: none; background: #ffffff; color: #0d9488; font-weight: 700; font-size: 0.78rem; padding: 6px 14px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06);" data-i18n="tab_all">All</button>
-              <button type="button" onclick="filterMyComplaints('Pending')" class="my-comp-tab" id="tab-pending" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 14px; border-radius: 6px;" data-i18n="tab_pending">Pending</button>
-              <button type="button" onclick="filterMyComplaints('In Progress')" class="my-comp-tab" id="tab-progress" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 14px; border-radius: 6px;" data-i18n="tab_in_progress">In Progress</button>
-              <button type="button" onclick="filterMyComplaints('Resolved')" class="my-comp-tab" id="tab-resolved" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 14px; border-radius: 6px;" data-i18n="tab_resolved">Resolved</button>
+            <div style="display: flex; background: #f1f5f9; border-radius: 8px; padding: 3px; gap: 2px; flex-wrap: wrap; max-width: 100%;">
+              <button type="button" onclick="filterMyComplaints('All')" class="my-comp-tab" id="tab-all" style="border: none; background: #ffffff; color: #0d9488; font-weight: 700; font-size: 0.78rem; padding: 6px 12px; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.06);" data-i18n="tab_all">All</button>
+              <button type="button" onclick="filterMyComplaints('Pending')" class="my-comp-tab" id="tab-pending" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 12px; border-radius: 6px;" data-i18n="tab_pending">Pending</button>
+              <button type="button" onclick="filterMyComplaints('In Progress')" class="my-comp-tab" id="tab-progress" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 12px; border-radius: 6px;" data-i18n="tab_in_progress">In Progress</button>
+              <button type="button" onclick="filterMyComplaints('Resolved')" class="my-comp-tab" id="tab-resolved" style="border: none; background: transparent; color: #475569; font-weight: 600; font-size: 0.78rem; padding: 6px 12px; border-radius: 6px;" data-i18n="tab_resolved">Resolved</button>
             </div>
           </div>
 
@@ -449,7 +449,7 @@
       <!-- ============================================== -->
       <section id="section-notices" class="hidden">
         
-        <div class="clean-card" style="padding: 24px;">
+        <div class="clean-card" style="padding: 20px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 14px;">
             <div>
               <h3 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #0f172a;" data-i18n="notices_heading">Official University Circulars</h3>
@@ -457,9 +457,9 @@
             </div>
 
             <!-- Search & Category Filters -->
-            <div style="display: flex; gap: 10px; align-items: center;">
-              <input type="text" id="noticeSearchInput" oninput="loadNotices()" data-i18n-placeholder="notice_search_ph" placeholder="Search circulars..." style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; width: 180px;">
-              <select id="noticeCategorySelect" onchange="loadNotices()" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 1 1 240px; justify-content: flex-end;">
+              <input type="text" id="noticeSearchInput" oninput="loadNotices()" data-i18n-placeholder="notice_search_ph" placeholder="Search circulars..." style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1 1 150px; min-width: 140px;">
+              <select id="noticeCategorySelect" onchange="loadNotices()" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1 1 140px;">
                 <option value="All" data-i18n="cat_all">All Categories</option>
                 <option value="Exam" data-i18n="cat_exam">Examinations</option>
                 <option value="Holiday" data-i18n="cat_holiday">Holidays</option>
@@ -471,7 +471,7 @@
           </div>
 
           <!-- Notices Grid -->
-          <div id="noticesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+          <div id="noticesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px;">
             <div style="padding: 30px; text-align: center; color: #94a3b8; font-size: 0.88rem; grid-column: 1 / -1;" data-i18n="loading_circulars">Loading circulars...</div>
           </div>
         </div>
@@ -483,7 +483,7 @@
       <!-- ============================================== -->
       <section id="section-faq" class="hidden">
         
-        <div class="clean-card" style="padding: 24px;">
+        <div class="clean-card" style="padding: 20px;">
           <div style="margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
             <h3 style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #0f172a;" data-i18n="faq_heading">Campus Information & Handbook Directory</h3>
             <p style="margin: 2px 0 0 0; color: #64748b; font-size: 0.8rem;" data-i18n="faq_sub">Official university timings, locations, rules, and helpline contacts</p>
@@ -514,7 +514,7 @@
       <!-- ============================================== -->
       <section id="section-profile" class="hidden">
         
-        <div class="clean-card" style="padding: 28px; max-width: 650px; margin: 0 auto; background: #ffffff;">
+        <div class="clean-card" style="padding: 24px; max-width: 650px; margin: 0 auto; background: #ffffff;">
           <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); flex-wrap: wrap;">
             <div class="sidebar-avatar" id="profileCardAvatar" style="width: 62px; height: 62px; font-size: 1.5rem;">
               --
@@ -538,22 +538,22 @@
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px;">
-            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+          <div class="responsive-2col" style="margin-bottom: 24px;">
+            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; min-width: 0;">
               <span style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;" data-i18n="label_roll">Student Roll Number</span>
-              <p id="profileStudentId" style="margin: 4px 0 0 0; font-family: var(--font-mono); font-weight: 800; color: #0f172a; font-size: 0.95rem;">--</p>
+              <p id="profileStudentId" style="margin: 4px 0 0 0; font-family: var(--font-mono); font-weight: 800; color: #0f172a; font-size: 0.95rem; overflow-wrap: anywhere;">--</p>
             </div>
-            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; min-width: 0;">
               <span style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;" data-i18n="label_semester">Current Semester</span>
               <p id="profileSemester" style="margin: 4px 0 0 0; font-weight: 700; color: #0f172a; font-size: 0.9rem;">--</p>
             </div>
-            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; min-width: 0;">
               <span style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;" data-i18n="label_email">Campus Email</span>
-              <p id="profileEmail" style="margin: 4px 0 0 0; font-weight: 600; color: #0f172a; font-size: 0.84rem;">--</p>
+              <p id="profileEmail" style="margin: 4px 0 0 0; font-weight: 600; color: #0f172a; font-size: 0.84rem; overflow-wrap: anywhere;">--</p>
             </div>
-            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+            <div style="padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; min-width: 0;">
               <span style="font-size: 0.72rem; font-weight: 700; color: #94a3b8; text-transform: uppercase;" data-i18n="label_mobile">Contact Mobile</span>
-              <p id="profileContact" style="margin: 4px 0 0 0; font-weight: 600; color: #0f172a; font-size: 0.84rem;">--</p>
+              <p id="profileContact" style="margin: 4px 0 0 0; font-weight: 600; color: #0f172a; font-size: 0.84rem; overflow-wrap: anywhere;">--</p>
             </div>
           </div>
 
@@ -574,7 +574,7 @@
   <!-- SLIDE-OVER NOTIFICATIONS DRAWER                -->
   <!-- ============================================== -->
   <div id="notificationBackdrop" class="hidden" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(2px); z-index: 50;" onclick="toggleNotificationDrawer()"></div>
-  <aside id="notificationDrawer" class="hidden" style="position: fixed; top: 0; right: 0; bottom: 0; width: 360px; background: #ffffff; border-left: 1px solid var(--border); box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 51; display: flex; flex-direction: column;">
+  <aside id="notificationDrawer" class="hidden" style="position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 100vw); max-width: 100vw; background: #ffffff; border-left: 1px solid var(--border); box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 51; display: flex; flex-direction: column;">
     <div style="padding: 18px 20px; border-bottom: 1px solid var(--border); background: #fafbfc; display: flex; justify-content: space-between; align-items: center;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <i class="fa-solid fa-bell" style="color: #0d9488;"></i>
@@ -605,7 +605,7 @@
       </div>
 
       <div class="medbrief-modal-body" style="padding: 20px 24px;">
-        <div style="background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <div style="background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
           <div>
             <span id="modalTimelineTicketId" style="font-family: var(--font-mono); font-weight: 800; color: #0d9488; font-size: 1rem;">CV1020</span>
             <h4 id="modalTimelineTitle" style="margin: 4px 0 2px 0; font-size: 0.92rem; font-weight: 700; color: #0f172a;">Title</h4>
@@ -615,7 +615,7 @@
         </div>
 
         <div id="modalTimelinePhotoWrap" class="hidden" style="margin-bottom: 14px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px;">
-          <img id="modalTimelinePhoto" src="" alt="Attached Evidence" style="max-height: 200px; width: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+          <img id="modalTimelinePhoto" src="" alt="Attached Evidence" style="max-height: 200px; max-width: 100%; width: auto; height: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
         </div>
 
         <div id="timelineEventsContainer" style="padding-left: 6px;"></div>
@@ -636,7 +636,7 @@
       </div>
 
       <div class="medbrief-modal-body" style="padding: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px;">
           <div>
             <span id="noticeModalDept" style="font-size: 0.74rem; font-weight: 700; color: #0d9488; text-transform: uppercase;">Registrar Office</span>
             <h3 id="noticeModalTitle" style="margin: 4px 0 0 0; font-size: 1.15rem; font-weight: 800; color: #0f172a;">Circular Title</h3>
@@ -649,7 +649,7 @@
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.82rem; color: #64748b; gap: 10px; flex-wrap: wrap;">
-          <a id="noticeModalPdfLink" href="#" target="_blank" download style="color: #0f172a; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center;">
+          <a id="noticeModalPdfLink" href="#" target="_blank" download style="color: #0f172a; font-weight: 600; text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere;">
             <span id="noticeModalPdf"><i class="fa-solid fa-file-pdf" style="color: #dc2626; margin-right: 6px;"></i> Circular.pdf</span>
           </a>
           <button type="button" class="btn-primary btn-small" onclick="window.print()">

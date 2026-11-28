@@ -57,11 +57,15 @@
 
 html {
   scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
   min-height: 100vh;
   font-family: var(--font-main);
   background-color: var(--bg-page);
@@ -1201,4 +1205,241 @@ a {
   background-color: #0d9488;
   border: 2px solid #ffffff;
   box-shadow: 0 0 0 2px #0d9488;
+}
+
+/* =======================================================
+   RESPONSIVE MOBILE & TABLET LAYOUT RULES
+   ======================================================= */
+.responsive-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.responsive-3col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.responsive-2col > *,
+.responsive-3col > *,
+.dash-split-grid > * {
+  min-width: 0;
+}
+
+.clean-card,
+.student-main,
+.student-content,
+.portal-main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.dash-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+}
+
+/* Prevent narrow viewports (< 370px) from overflowing auto-fit grids */
+.portals-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+}
+
+.landing-features-section {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.metric-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+/* Touch-friendly scrolling for table containers and suggestion strips */
+.clean-card > div[style*="overflow-x: auto"] {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 960px) {
+  .landing-nav {
+    height: auto;
+    min-height: 64px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .landing-nav-actions {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .landing-nav-actions .nav-link-btn {
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+
+  .dash-split-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .deep-teal-sidebar {
+    max-width: 82vw;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-hero-section {
+    padding: 0 16px;
+    margin: 22px auto 28px;
+    gap: 26px;
+  }
+
+  .landing-portals-section {
+    padding: 0 16px;
+    margin: 36px auto 28px;
+  }
+
+  .section-title-wrap h2 {
+    font-size: 1.6rem;
+  }
+
+  .landing-features-section {
+    padding: 0 16px;
+    margin: 28px auto 36px;
+  }
+
+  .landing-footer {
+    padding: 22px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-widget-box {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .checkin-widget-card {
+    padding: 16px;
+  }
+
+  .portal-card {
+    padding: 22px 18px;
+  }
+
+  .portal-header {
+    padding: 12px 16px !important;
+  }
+
+  .portal-main {
+    padding: 0 12px !important;
+    margin: 16px auto !important;
+  }
+
+  .portal-header-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px !important;
+  }
+
+  .student-topbar {
+    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .student-topbar h2 {
+    font-size: 1.15rem;
+  }
+
+  .welcome-banner {
+    padding: 20px 18px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 1.25rem;
+  }
+
+  .metric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .metric-card {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .metric-info h3 {
+    font-size: 1.38rem;
+  }
+
+  .medbrief-modal-overlay {
+    padding: 10px;
+  }
+
+  .medbrief-modal-header {
+    padding: 14px 16px;
+  }
+
+  .medbrief-modal-header h3 {
+    font-size: 1rem;
+  }
+
+  .medbrief-modal-body {
+    padding: 16px !important;
+    max-height: 85dvh;
+  }
+
+  #toastAlertContainer {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-2col {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+
+  .responsive-3col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero-cta-group .btn-large {
+    width: 100%;
+  }
+
+  .student-topbar .quick-voice-label {
+    display: none;
+  }
+
+  .lang-btn {
+    padding: 4px 7px !important;
+    font-size: 0.72rem !important;
+  }
+
+  #chatMessages {
+    padding: 14px 12px !important;
+    min-height: 300px !important;
+    max-height: 48dvh !important;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .welcome-actions button {
+    width: 100%;
+  }
 }

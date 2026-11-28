@@ -11,15 +11,15 @@
 <body style="background-color: var(--bg-subtle); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- Department Top Header (MedBrief Doctor Strip Style) -->
-  <header style="background-color: #0f172a; color: #ffffff; border-bottom: 1px solid #1e293b; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 14px;">
+  <header class="portal-header" style="background-color: #0f172a; color: #ffffff; border-bottom: 1px solid #1e293b; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 14px;">
     
     <!-- Brand & Role Details -->
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <div style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #0d9488, #059669); color: #ffffff; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; box-shadow: 0 2px 4px rgba(0,0,0,0.25);">
+    <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+      <div style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #0d9488, #059669); color: #ffffff; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; box-shadow: 0 2px 4px rgba(0,0,0,0.25); flex-shrink: 0;">
         <i class="fa-solid fa-toolbox"></i>
       </div>
-      <div>
-        <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="min-width: 0;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <strong style="font-size: 1.15rem; font-weight: 800; color: #f8fafc;">CampusVoice</strong>
           <span style="font-size: 0.72rem; font-weight: 700; background: #0d9488; color: #ffffff; padding: 2px 8px; border-radius: 6px;" id="headerDeptBadge" data-i18n="dept_badge_default">Department Staff</span>
         </div>
@@ -28,7 +28,7 @@
     </div>
 
     <!-- Right Controls & Staff Profile -->
-    <div style="display: flex; align-items: center; gap: 14px;">
+    <div class="portal-header-actions" style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
       <div style="text-align: right;" class="hidden sm:block">
         <strong style="display: block; font-size: 0.88rem; color: #f8fafc;" id="staffUserName">Operator Name</strong>
         <span style="font-size: 0.72rem; color: #94a3b8;" id="staffUserDept">Duty Staff</span>
@@ -47,20 +47,20 @@
   </header>
 
   <!-- Main Container -->
-  <main style="flex: 1; max-width: 1200px; width: 100%; margin: 24px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px;">
+  <main class="portal-main" style="flex: 1; max-width: 1200px; width: 100%; margin: 24px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0;">
 
     <!-- Department Welcome Hero Card -->
-    <div class="welcome-banner" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #334155;">
-      <div>
+    <div class="welcome-banner" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border: 1px solid #334155; flex-wrap: wrap; gap: 16px;">
+      <div style="min-width: 0; flex: 1 1 280px;">
         <span style="font-size: 0.72rem; font-weight: 800; background: rgba(255, 255, 255, 0.15); color: #38bdf8; padding: 3px 10px; border-radius: 6px; text-transform: uppercase;" data-i18n="dept_ops_queue">Operations Queue</span>
         <h2 style="font-size: 1.45rem; font-weight: 800; margin: 6px 0 4px 0;" id="heroDeptTitle" data-i18n="dept_hero_title">Department Maintenance Queue</h2>
         <p style="margin: 0; color: #94a3b8; font-size: 0.86rem;" data-i18n="dept_hero_desc">Showing work orders strictly assigned to your department. Assign technicians, update inspection logs, and synchronize student notifications.</p>
       </div>
 
       <!-- Department Filter Switcher -->
-      <div style="background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+      <div style="background: rgba(255,255,255,0.08); padding: 6px 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; max-width: 100%;">
         <span style="font-size: 0.76rem; color: #cbd5e1; font-weight: 600;" data-i18n="dept_queue_lbl">Queue:</span>
-        <select id="switchDeptSelect" onchange="onSwitchDepartment()" style="background: #ffffff; color: #0f172a; border: none; border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; outline: none;">
+        <select id="switchDeptSelect" onchange="onSwitchDepartment()" style="background: #ffffff; color: #0f172a; border: none; border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; outline: none; max-width: 100%;">
           <option value="Maintenance" data-i18n="cat_name_Maintenance">Maintenance</option>
           <option value="IT/Network" data-i18n="cat_name_IT_Network">IT / Network</option>
           <option value="Hostel" data-i18n="cat_name_Hostel">Hostel</option>
@@ -205,7 +205,7 @@
 
           <div id="modalDeptPhotoWrap" class="hidden" style="background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px;">
             <label style="font-size: 0.76rem; color: #475569; display: block; margin-bottom: 6px;">Attached Evidence Photo</label>
-            <img id="modalDeptPhoto" src="" alt="Evidence" style="max-height: 180px; width: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+            <img id="modalDeptPhoto" src="" alt="Evidence" style="max-height: 180px; max-width: 100%; width: auto; height: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
           </div>
 
           <div class="modal-actions">

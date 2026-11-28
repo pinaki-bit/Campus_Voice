@@ -11,15 +11,15 @@
 <body style="background-color: var(--bg-subtle); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- Admin Top Header (MedBrief Hospital Admin Style) -->
-  <header style="background-color: #0f172a; color: #ffffff; border-bottom: 1px solid #1e293b; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 14px;">
+  <header class="portal-header" style="background-color: #0f172a; color: #ffffff; border-bottom: 1px solid #1e293b; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 14px;">
     
     <!-- Brand & Portal Name -->
-    <div style="display: flex; align-items: center; gap: 14px;">
-      <div style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; box-shadow: 0 2px 4px rgba(0,0,0,0.25);">
+    <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+      <div style="width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; display: grid; place-items: center; font-size: 1.15rem; font-weight: 800; box-shadow: 0 2px 4px rgba(0,0,0,0.25); flex-shrink: 0;">
         <i class="fa-solid fa-building-columns"></i>
       </div>
-      <div>
-        <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="min-width: 0;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <strong style="font-size: 1.15rem; font-weight: 800; color: #f8fafc;">CampusVoice</strong>
           <span style="font-size: 0.72rem; font-weight: 700; background: #7c3aed; color: #ffffff; padding: 2px 8px; border-radius: 6px;" data-i18n="adm_badge">Administration Desk</span>
         </div>
@@ -28,7 +28,7 @@
     </div>
 
     <!-- Right Controls -->
-    <div style="display: flex; align-items: center; gap: 12px;">
+    <div class="portal-header-actions" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
       <div style="text-align: right;" class="hidden sm:block">
         <strong style="display: block; font-size: 0.88rem; color: #f8fafc;" id="adminName">Administrator</strong>
         <span style="font-size: 0.72rem; color: #94a3b8;" data-i18n="adm_role_sub">Dean & Registrar</span>
@@ -60,7 +60,7 @@
   </header>
 
   <!-- Main Container -->
-  <main style="flex: 1; max-width: 1200px; width: 100%; margin: 24px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px;">
+  <main class="portal-main" style="flex: 1; max-width: 1200px; width: 100%; margin: 24px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0;">
 
     <!-- Executive KPI Metrics Grid (5 Cards) -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
@@ -137,9 +137,9 @@
           <p style="margin: 2px 0 0 0; color: #64748b; font-size: 0.8rem;" data-i18n="adm_reg_sub">Global registry across IT, Hostel, Maintenance, Sanitation, and Academics</p>
         </div>
 
-        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-          <input type="text" id="searchInput" placeholder="Search ticket or keyword..." data-i18n-placeholder="adm_search_ph" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; width: 180px;">
-          <select id="categoryFilter" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; flex: 1 1 260px;">
+          <input type="text" id="searchInput" placeholder="Search ticket or keyword..." data-i18n-placeholder="adm_search_ph" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1 1 160px; min-width: 140px;">
+          <select id="categoryFilter" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1 1 130px;">
             <option value="All" data-i18n="adm_all_cats">All Categories</option>
             <option value="Maintenance" data-i18n="cat_name_Maintenance">Maintenance</option>
             <option value="IT/Network" data-i18n="cat_name_IT_Network">IT / Network</option>
@@ -147,7 +147,7 @@
             <option value="Sanitation" data-i18n="cat_name_Sanitation">Sanitation</option>
             <option value="Academic" data-i18n="cat_name_Academic">Academic</option>
           </select>
-          <select id="statusFilter" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px;">
+          <select id="statusFilter" style="padding: 7px 12px; font-size: 0.82rem; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1 1 130px;">
             <option value="All" data-i18n="dept_filter_all">All Statuses</option>
             <option value="Pending" data-i18n="status_Pending">Pending</option>
             <option value="In Progress" data-i18n="status_In_Progress">In Progress</option>
@@ -228,7 +228,7 @@
 
           <div id="modalStatusPhotoWrap" class="hidden" style="background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px;">
             <label style="font-size: 0.76rem; color: #475569; display: block; margin-bottom: 6px;">Attached Evidence Photo</label>
-            <img id="modalStatusPhoto" src="" alt="Evidence" style="max-height: 180px; width: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+            <img id="modalStatusPhoto" src="" alt="Evidence" style="max-height: 180px; max-width: 100%; width: auto; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
           </div>
 
           <div class="modal-actions">
@@ -255,7 +255,7 @@
             <input id="noticeTitleInput" type="text" required placeholder="e.g. Mid-Term Examination Timetable Autumn 2026" data-i18n-placeholder="adm_pub_ctitle_ph">
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="responsive-2col">
             <div>
               <label data-i18n="adm_pub_cat">Category *</label>
               <select id="noticeCatSelect" style="font-weight: 600;">

@@ -794,12 +794,12 @@ async function loadDashboard() {
       listEl.innerHTML = `<p style="color: #94a3b8; font-size: 0.82rem; text-align: center; padding: 14px 0;">${tr("no_circulars_found")}</p>`;
     } else {
       listEl.innerHTML = notices.slice(0, 3).map(n => `
-      <div style="padding: 10px 12px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: all 0.15s ease;" onclick="openNoticeModal(${n.id})">
-        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-          <span style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f0fdfa; color: #0d9488; margin-right: 6px;">${(typeof tCategory === "function") ? tCategory(n.category) : n.category}</span>
+      <div style="padding: 10px 12px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 10px; cursor: pointer; transition: all 0.15s ease; min-width: 0; max-width: 100%;" onclick="openNoticeModal(${n.id})">
+        <div style="flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; line-height: 1.35;">
+          <span style="font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #f0fdfa; color: #0d9488; margin-right: 6px; display: inline-block;">${(typeof tCategory === "function") ? tCategory(n.category) : n.category}</span>
           <strong style="font-size: 0.82rem; color: #0f172a;">${n.title}</strong>
         </div>
-        <span style="font-size: 0.72rem; color: #94a3b8; font-family: var(--font-mono); white-space: nowrap;">${n.deadline_date || tr("active_notice")}</span>
+        <span style="font-size: 0.72rem; color: #94a3b8; font-family: var(--font-mono); white-space: nowrap; flex-shrink: 0;">${n.deadline_date || tr("active_notice")}</span>
       </div>
     `).join("");
     }
@@ -829,15 +829,15 @@ async function loadDashboard() {
     } else {
       const tlLabel = tr("timeline_link");
       recentEl.innerHTML = comps.slice(0, 3).map(c => `
-      <div style="padding: 12px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: all 0.15s ease;" onclick="openTimelineModal('${c.ticket_id}')">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px;">
+      <div style="padding: 12px; background: #fafbfc; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; transition: all 0.15s ease;" onclick="openTimelineModal('${c.ticket_id}')">
+        <div style="flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 2px;">
             <span style="font-family: var(--font-mono); font-weight: 800; color: #0d9488; font-size: 0.84rem;">${c.ticket_id}</span>
             <strong style="font-size: 0.86rem; color: #0f172a;">${c.title || c.issue}</strong>
           </div>
           <span style="font-size: 0.76rem; color: #64748b;"><i class="fa-solid fa-location-dot" style="margin-right: 4px;"></i>${c.location}</span>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
           <span class="${getStatusBadge(c.status)}" style="padding: 3px 8px; border-radius: 9999px; font-size: 0.72rem; font-weight: 700;">${(typeof tStatus === "function") ? tStatus(c.status) : c.status}</span>
           <button type="button" class="btn-text" style="font-size: 0.78rem; padding: 0;">${tlLabel}</button>
         </div>
@@ -1126,16 +1126,16 @@ function renderComplaintsList() {
   const viewTlLabel = (typeof t === "function") ? t("view_timeline_btn") : "View Timeline →";
 
   container.innerHTML = filtered.map(c => `
-    <div style="padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #ffffff; transition: background 0.15s ease;">
-      <div style="flex: 1; min-width: 260px;">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+    <div style="padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: #ffffff; transition: background 0.15s ease;">
+      <div style="flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-weight: 800; color: #0d9488; font-size: 0.88rem;">${c.ticket_id}</span>
           <span style="font-size: 0.72rem; font-weight: 700; background: #f1f5f9; color: #475569; padding: 2px 8px; border-radius: 6px; border: 1px solid #e2e8f0;">${(typeof tCategory === "function") ? tCategory(c.category) : c.category}</span>
           <span class="${getPriorityBadge(c.priority)}" style="font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px;">${(typeof tPriority === "function") ? tPriority(c.priority) : c.priority} (${c.urgency_score || 50}/100)</span>
         </div>
         <h4 style="margin: 0 0 4px 0; font-size: 0.95rem; font-weight: 800; color: #0f172a;">${c.title || c.issue}</h4>
         <p style="margin: 0 0 6px 0; font-size: 0.82rem; color: #64748b; line-height: 1.4;">${c.raw_query}</p>
-        <div style="font-size: 0.76rem; color: #94a3b8; display: flex; gap: 14px; flex-wrap: wrap;">
+        <div style="font-size: 0.76rem; color: #94a3b8; display: flex; gap: 12px; flex-wrap: wrap;">
           <span><i class="fa-solid fa-location-dot" style="margin-right: 4px;"></i>${c.location}</span>
           <span>${techLabel} <strong style="color: #475569;">${c.assigned_technician || underReview}</strong></span>
           ${c.created_at ? `<span><i class="fa-regular fa-clock" style="margin-right: 4px;"></i>${formatDate(c.created_at)}</span>` : ""}
