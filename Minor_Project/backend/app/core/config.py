@@ -12,6 +12,7 @@ class Settings:
     API_V1_PREFIX: str = "/api"
     
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    ADMIN_REGISTRATION_CODE: str = os.getenv("ADMIN_REGISTRATION_CODE", "").strip()
     _raw_db_url: str = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'campus_voice.db'}").strip()
     DATABASE_URL: str = (
         _raw_db_url.replace("postgres://", "postgresql://", 1)

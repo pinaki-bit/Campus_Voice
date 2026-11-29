@@ -6,7 +6,7 @@
   <title>CampusVoice | University Administration Dashboard</title>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="style.css?v=20261129b">
 </head>
 <body style="background-color: var(--bg-subtle); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column;">
 
@@ -38,6 +38,12 @@
       <button type="button" class="btn-primary btn-small" onclick="openPublishNoticeModal()" style="background-color: #0d9488;">
         <i class="fa-solid fa-bullhorn"></i>
         <span data-i18n="adm_btn_publish">Publish Circular</span>
+      </button>
+
+      <!-- Register Dept Staff Button (Admin Only) -->
+      <button type="button" id="btnOpenStaffModal" class="btn-primary btn-small" onclick="openStaffModal()" style="background-color: #7c3aed;">
+        <i class="fa-solid fa-user-plus"></i>
+        <span data-i18n="adm_btn_staff">Register Dept Staff</span>
       </button>
 
       <!-- CSV Export Button -->
@@ -296,12 +302,93 @@
     </div>
   </div>
 
+  <!-- Department Staff Onboarding & Directory Modal (Admin-Only RBAC) -->
+  <div id="staffModal" class="medbrief-modal-overlay hidden" onclick="handleStaffModalBackdrop(event)">
+    <div class="medbrief-modal-card" style="max-width: 720px;">
+      <div class="medbrief-modal-header">
+        <h3><i class="fa-solid fa-users-gear" style="color: #7c3aed;"></i> <span data-i18n="adm_staff_modal_title">Register New Department Staff ID</span></h3>
+        <button type="button" class="medbrief-modal-close" onclick="closeStaffModal()">&times;</button>
+      </div>
+
+      <div class="medbrief-modal-body" style="display: flex; flex-direction: column; gap: 18px;">
+        <p style="margin: 0; font-size: 0.84rem; color: #475569;" data-i18n="adm_staff_modal_sub">
+          Only University Administrators can issue credentials for newly joined maintenance, IT/network, hostel, sanitation, or academic staff.
+        </p>
+
+        <div id="staffErrorBanner" class="hidden" style="padding: 10px 12px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: #991b1b; font-size: 0.82rem; font-weight: 600;"></div>
+        <div id="staffSuccessBanner" class="hidden" style="padding: 10px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; color: #166534; font-size: 0.82rem; font-weight: 600;"></div>
+
+        <form id="createStaffForm" onsubmit="handleCreateStaff(event)" class="modal-form">
+          <div class="responsive-2col">
+            <div>
+              <label data-i18n="adm_staff_name_lbl">Staff Full Name & Designation *</label>
+              <input id="staffFullName" type="text" required placeholder="e.g. Ramesh Verma (Electrical Lead)" data-i18n-placeholder="adm_staff_name_ph">
+            </div>
+            <div>
+              <label data-i18n="adm_staff_dept_lbl">Assigned Department Queue *</label>
+              <select id="staffDepartment" required style="font-weight: 600;">
+                <option value="Maintenance" data-i18n="cat_name_Maintenance">Maintenance</option>
+                <option value="IT/Network" data-i18n="cat_name_IT_Network">IT/Network</option>
+                <option value="Hostel" data-i18n="cat_name_Hostel">Hostel</option>
+                <option value="Sanitation" data-i18n="cat_name_Sanitation">Sanitation</option>
+                <option value="Academic" data-i18n="cat_name_Academic">Academic</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="responsive-2col">
+            <div>
+              <label data-i18n="adm_staff_user_lbl">Staff Login Username / ID *</label>
+              <input id="staffUsername" type="text" required minlength="3" pattern="[a-zA-Z0-9._-]{3,50}" placeholder="e.g. dept_electrical" data-i18n-placeholder="adm_staff_user_ph" style="font-family: var(--font-mono);">
+            </div>
+            <div>
+              <label data-i18n="adm_staff_pwd_lbl">Initial Password *</label>
+              <input id="staffPassword" type="password" required minlength="4" placeholder="At least 4 characters" data-i18n-placeholder="auth_ph_su_pwd">
+            </div>
+          </div>
+
+          <div class="responsive-2col">
+            <div>
+              <label data-i18n="adm_staff_email_lbl">Official Campus Email</label>
+              <input id="staffEmail" type="email" placeholder="staff@campus.edu.in">
+            </div>
+            <div>
+              <label data-i18n="adm_staff_contact_lbl">Office Extension / Mobile</label>
+              <input id="staffContact" type="text" placeholder="e.g. Ext. 312 or +91 98...">
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary btn-small" onclick="closeStaffModal()" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="btnSubmitCreateStaff" class="btn-primary btn-small" style="background-color: #7c3aed;" data-i18n="adm_staff_submit">Create Staff Account →</button>
+          </div>
+        </form>
+
+        <div style="border-top: 1px solid #e2e8f0; padding-top: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <strong style="font-size: 0.88rem; color: #0f172a;">
+              <i class="fa-solid fa-id-badge" style="color: #7c3aed; margin-right: 6px;"></i>
+              <span data-i18n="adm_staff_dir_title">Active Department Staff IDs</span>
+              <span id="staffCountBadge" style="margin-left: 6px; font-size: 0.72rem; background: #f3e8ff; color: #6d28d9; padding: 2px 8px; border-radius: 9999px;">0</span>
+            </strong>
+            <button type="button" class="btn-secondary btn-small" onclick="loadDepartmentStaffList()" style="padding: 4px 10px; font-size: 0.74rem;">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+          <div id="staffDirectoryList" style="display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto;">
+            <p style="margin: 0; font-size: 0.8rem; color: #94a3b8; text-align: center; padding: 12px 0;">Loading staff directory...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Real-Time Floating Toast Alert Container -->
   <div id="toastAlertContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 60; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
 
-  <script src="i18n.js?v=20261129"></script>
-  <script src="auth.js?v=20261129"></script>
-  <script src="admin.js?v=20261129"></script>
+  <script src="i18n.js?v=20261129b"></script>
+  <script src="auth.js?v=20261129b"></script>
+  <script src="admin.js?v=20261129b"></script>
   <script>
     if (typeof applyPageTranslations === "function" && typeof getSavedLanguage === "function") {
       applyPageTranslations(getSavedLanguage());
@@ -315,6 +402,9 @@
     }
     function handlePublishNoticeBackdrop(e) {
       if (e.target.id === 'noticeModal') closeNoticeModal();
+    }
+    function handleStaffModalBackdrop(e) {
+      if (e.target.id === 'staffModal') closeStaffModal();
     }
   </script>
 </body>

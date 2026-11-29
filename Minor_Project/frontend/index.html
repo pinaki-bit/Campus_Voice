@@ -7,7 +7,7 @@
   <title>CampusVoice | University Voice Assistant & Grievance Redressal System</title>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="style.css?v=20261129b">
 </head>
 
 <body class="landing-page-shell">
@@ -252,6 +252,7 @@
           <button type="button" class="btn-primary btn-violet" onclick="openAuthModal('admin')" data-i18n="gw_p3_btn">
             Admin Sign In →
           </button>
+          <button type="button" class="btn-text" onclick="openAuthModal('admin', 'signup')" data-i18n="gw_p1_reg">Register</button>
         </div>
       </article>
 
@@ -317,7 +318,7 @@
             Sign In to Account
           </button>
           <button type="button" class="widget-tab-btn" id="tabSignUp" onclick="setAuthMode('signup')" data-i18n="auth_tab_signup">
-            New Student Registration
+            Register Account
           </button>
         </div>
 
@@ -362,9 +363,26 @@
           </form>
         </div>
 
-        <!-- Form 2: New Student Registration -->
+        <!-- Form 2: New Account Registration (Student & Administration) -->
         <div id="panelSignUp" class="modal-form hidden">
-          <p class="modal-subtitle" data-i18n="auth_signup_sub">Register your university student account to submit grievances and track real-time
+          <div>
+            <label data-i18n="auth_signup_role_lbl">Select Account Type</label>
+            <div class="responsive-2col" style="margin-top: 4px; gap: 8px;">
+              <button type="button" class="btn-secondary btn-small" id="signupRoleBtnStudent" onclick="selectSignupRole('student')"
+                style="background-color: #f0fdfa; border-color: #0d9488; color: #0d9488; font-weight: 700;" data-i18n="auth_role_student">
+                👨‍🎓 Student
+              </button>
+              <button type="button" class="btn-secondary btn-small" id="signupRoleBtnAdmin" onclick="selectSignupRole('admin')" data-i18n="auth_role_admin">
+                🏛️ Administration
+              </button>
+            </div>
+            <p style="margin: 8px 0 0 0; font-size: 0.74rem; color: #64748b; line-height: 1.35;">
+              <i class="fa-solid fa-shield-halved" style="color: #7c3aed; margin-right: 4px;"></i>
+              <span data-i18n="auth_signup_staff_note">Department Staff IDs are registered exclusively by Admins inside the Admin Portal.</span>
+            </p>
+          </div>
+
+          <p class="modal-subtitle" id="signupRoleSubtitle" data-i18n="auth_signup_sub">Register your university student account to submit grievances and track real-time
             resolution stages.</p>
 
           <div id="signupErrorBanner" class="hidden"
@@ -377,38 +395,61 @@
               <input type="text" id="signupFullName" required placeholder="e.g. Priya Mukherjee" data-i18n-placeholder="auth_ph_su_name">
             </div>
 
-            <div class="responsive-2col">
-              <div>
-                <label data-i18n="auth_su_id">Roll Number / ID *</label>
-                <input type="text" id="signupStudentId" required placeholder="e.g. STU-2024-88" data-i18n-placeholder="auth_ph_su_id"
-                  style="text-transform: uppercase; font-family: var(--font-mono);">
+            <!-- Student-Specific Fields -->
+            <div id="studentOnlySignupFields" style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="responsive-2col">
+                <div>
+                  <label data-i18n="auth_su_id">Roll Number / ID *</label>
+                  <input type="text" id="signupStudentId" required placeholder="e.g. STU-2024-88" data-i18n-placeholder="auth_ph_su_id"
+                    style="text-transform: uppercase; font-family: var(--font-mono);">
+                </div>
+                <div>
+                  <label data-i18n="auth_su_sem">Academic Semester</label>
+                  <select id="signupSemester">
+                    <option value="1st Semester">1st Semester</option>
+                    <option value="2nd Semester">2nd Semester</option>
+                    <option value="3rd Semester">3rd Semester</option>
+                    <option value="4th Semester">4th Semester</option>
+                    <option value="5th Semester">5th Semester</option>
+                    <option value="6th Semester" selected>6th Semester</option>
+                    <option value="7th Semester">7th Semester</option>
+                    <option value="8th Semester">8th Semester</option>
+                  </select>
+                </div>
               </div>
+
               <div>
-                <label data-i18n="auth_su_sem">Academic Semester</label>
-                <select id="signupSemester">
-                  <option value="1st Semester">1st Semester</option>
-                  <option value="2nd Semester">2nd Semester</option>
-                  <option value="3rd Semester">3rd Semester</option>
-                  <option value="4th Semester">4th Semester</option>
-                  <option value="5th Semester">5th Semester</option>
-                  <option value="6th Semester" selected>6th Semester</option>
-                  <option value="7th Semester">7th Semester</option>
-                  <option value="8th Semester">8th Semester</option>
+                <label data-i18n="auth_su_dept">Department / Branch *</label>
+                <select id="signupDepartment" required>
+                  <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Electronics & Communication">Electronics & Communication</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                  <option value="Business Administration">Business Administration (MBA/BBA)</option>
                 </select>
               </div>
             </div>
 
-            <div>
-              <label data-i18n="auth_su_dept">Department / Branch *</label>
-              <select id="signupDepartment" required>
-                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
-                <option value="Information Technology">Information Technology</option>
-                <option value="Electronics & Communication">Electronics & Communication</option>
-                <option value="Mechanical Engineering">Mechanical Engineering</option>
-                <option value="Electrical Engineering">Electrical Engineering</option>
-                <option value="Civil Engineering">Civil Engineering</option>
-                <option value="Business Administration">Business Administration (MBA/BBA)</option>
-              </select>
+            <!-- Administration-Specific Fields -->
+            <div id="adminOnlySignupFields" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="responsive-2col">
+                <div>
+                  <label data-i18n="auth_su_admin_id">Admin Username / ID *</label>
+                  <input type="text" id="signupAdminUsername" disabled minlength="3" pattern="[a-zA-Z0-9._-]{3,50}" placeholder="e.g. dean_academics" data-i18n-placeholder="auth_ph_su_admin_id"
+                    style="font-family: var(--font-mono);">
+                </div>
+                <div>
+                  <label data-i18n="auth_su_admin_office">Administrative Office</label>
+                  <input type="text" id="signupAdminOffice" disabled value="University Administration" placeholder="e.g. Dean & Registrar Office">
+                </div>
+              </div>
+
+              <div id="signupAdminCodeWrap" class="hidden">
+                <label data-i18n="auth_su_admin_code">Admin Authorization Code *</label>
+                <input type="password" id="signupAdminCode" disabled placeholder="Enter university admin key">
+              </div>
             </div>
 
             <div class="responsive-2col">
@@ -427,7 +468,7 @@
               <input type="password" id="signupPassword" required minlength="4" placeholder="At least 4 characters" data-i18n-placeholder="auth_ph_su_pwd">
             </div>
 
-            <button type="submit" class="btn-primary" style="margin-top: 8px;" data-i18n="auth_btn_signup">
+            <button type="submit" id="btnSignupSubmit" class="btn-primary" style="margin-top: 8px;" data-i18n="auth_btn_signup">
               Create Student Account & Enter Portal →
             </button>
           </form>
@@ -486,12 +527,27 @@
     </div>
   </div>
 
-  <script src="i18n.js?v=20261129"></script>
-  <script src="auth.js?v=20261129"></script>
+  <script src="i18n.js?v=20261129b"></script>
+  <script src="auth.js?v=20261129b"></script>
   <script>
     let activeRole = "student";
     let activeAuthMode = "signin";
+    let activeSignupRole = "student";
+    let adminCodeRequired = false;
     let lastPublicStats = null;
+
+    async function loadAuthConfig() {
+      try {
+        const res = await fetch(`${API_BASE}/auth/config`);
+        if (res.ok) {
+          const cfg = await res.json();
+          adminCodeRequired = !!cfg.admin_code_required;
+          if (activeAuthMode === "signup") {
+            selectSignupRole(activeSignupRole);
+          }
+        }
+      } catch (e) {}
+    }
 
     function setGatewayLanguage(lang) {
       const activeLang = (lang === "hi" || lang === "bn") ? lang : "en";
@@ -701,6 +757,85 @@
       if (e.target.id === "authModal") closeAuthModal();
     }
 
+    function selectSignupRole(role) {
+      activeSignupRole = (role === "admin") ? "admin" : "student";
+      const tr = (k, fb) => (typeof t === "function" ? (t(k) || fb) : fb);
+
+      const bStu = document.getElementById("signupRoleBtnStudent");
+      const bAdm = document.getElementById("signupRoleBtnAdmin");
+      const stuWrap = document.getElementById("studentOnlySignupFields");
+      const admWrap = document.getElementById("adminOnlySignupFields");
+      const codeWrap = document.getElementById("signupAdminCodeWrap");
+      const codeInput = document.getElementById("signupAdminCode");
+      const subEl = document.getElementById("signupRoleSubtitle");
+      const submitBtn = document.getElementById("btnSignupSubmit");
+      const nameInput = document.getElementById("signupFullName");
+      const emailInput = document.getElementById("signupEmail");
+
+      [bStu, bAdm].forEach(b => {
+        if (!b) return;
+        b.style.backgroundColor = "#ffffff";
+        b.style.borderColor = "#cbd5e1";
+        b.style.color = "#334155";
+      });
+
+      const stuIds = ["signupStudentId", "signupSemester", "signupDepartment"];
+      const admIds = ["signupAdminUsername", "signupAdminOffice"];
+
+      if (activeSignupRole === "admin") {
+        if (bAdm) {
+          bAdm.style.backgroundColor = "#faf5ff";
+          bAdm.style.borderColor = "#7c3aed";
+          bAdm.style.color = "#7c3aed";
+        }
+        if (stuWrap) stuWrap.classList.add("hidden");
+        if (admWrap) admWrap.classList.remove("hidden");
+        stuIds.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+        admIds.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = false; });
+        if (codeWrap && codeInput) {
+          codeWrap.classList.toggle("hidden", !adminCodeRequired);
+          codeInput.disabled = !adminCodeRequired;
+          codeInput.required = adminCodeRequired;
+        }
+        if (subEl) subEl.innerText = tr("auth_signup_sub_admin", "Create a University Administration account to manage campus grievances, circulars, and department staff IDs.");
+        if (submitBtn) {
+          submitBtn.innerText = tr("auth_btn_signup_admin", "Create Admin Account & Enter Portal →");
+          submitBtn.style.backgroundColor = "#7c3aed";
+        }
+        if (nameInput) nameInput.placeholder = "e.g. Dr. Ananya Sen";
+        if (emailInput) emailInput.placeholder = "admin@campus.edu.in";
+        if (activeAuthMode === "signup") {
+          document.getElementById("authModalTitle").innerHTML = `<i class="fa-solid fa-user-shield" style="color: #7c3aed;"></i> <span>${tr("auth_modal_register_admin", "Register Administrator Account")}</span>`;
+        }
+      } else {
+        if (bStu) {
+          bStu.style.backgroundColor = "#f0fdfa";
+          bStu.style.borderColor = "#0d9488";
+          bStu.style.color = "#0d9488";
+        }
+        if (admWrap) admWrap.classList.add("hidden");
+        if (stuWrap) stuWrap.classList.remove("hidden");
+        admIds.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = true; });
+        stuIds.forEach(id => { const el = document.getElementById(id); if (el) el.disabled = false; });
+        if (codeWrap && codeInput) {
+          codeWrap.classList.add("hidden");
+          codeInput.disabled = true;
+          codeInput.required = false;
+        }
+        if (subEl) subEl.innerText = tr("auth_signup_sub", "Register your university student account to submit grievances and track real-time resolution stages.");
+        if (submitBtn) {
+          submitBtn.innerText = tr("auth_btn_signup", "Create Student Account & Enter Portal →");
+          submitBtn.style.backgroundColor = "";
+        }
+        if (nameInput) nameInput.placeholder = tr("auth_ph_su_name", "e.g. Priya Mukherjee");
+        if (emailInput) emailInput.placeholder = "student@campus.edu.in";
+        if (activeAuthMode === "signup") {
+          document.getElementById("authModalTitle").innerHTML = `<i class="fa-solid fa-user-plus" style="color: #0d9488;"></i> <span>${tr("auth_modal_register", "Register New Account")}</span>`;
+        }
+      }
+      renderActiveSessionModalBanner("signup");
+    }
+
     function setAuthMode(mode) {
       activeAuthMode = mode;
       const tr = (k) => (typeof t === "function" ? t(k) : k);
@@ -721,13 +856,16 @@
         btnIn.classList.remove("active");
         pUp.classList.remove("hidden");
         pIn.classList.add("hidden");
-        document.getElementById("authModalTitle").innerHTML = `<i class="fa-solid fa-user-plus" style="color: #0d9488;"></i> <span>${tr("auth_modal_register")}</span>`;
+        selectSignupRole(activeRole === "admin" ? "admin" : activeSignupRole);
       }
       renderActiveSessionModalBanner(mode);
     }
 
     function selectRole(role) {
       activeRole = role;
+      if (role === "admin" || role === "student") {
+        activeSignupRole = role;
+      }
       const tr = (k) => (typeof t === "function" ? t(k) : k);
       if (typeof clearAuthErrors === 'function') clearAuthErrors();
       const bStu = document.getElementById("roleBtnStudent");
@@ -774,6 +912,21 @@
 
     function onSignUpSubmit(e) {
       e.preventDefault();
+      if (activeSignupRole === "admin") {
+        const codeInput = document.getElementById("signupAdminCode");
+        const payload = {
+          full_name: document.getElementById("signupFullName").value.trim(),
+          username: document.getElementById("signupAdminUsername").value.trim().toLowerCase(),
+          department_name: document.getElementById("signupAdminOffice").value.trim() || "University Administration",
+          email: document.getElementById("signupEmail").value.trim(),
+          contact: document.getElementById("signupContact").value.trim(),
+          password: document.getElementById("signupPassword").value.trim(),
+          admin_code: codeInput ? codeInput.value.trim() : null
+        };
+        handleAdminSignup(payload);
+        return;
+      }
+
       const payload = {
         full_name: document.getElementById("signupFullName").value.trim(),
         student_id: document.getElementById("signupStudentId").value.trim(),
@@ -866,6 +1019,7 @@
     }
 
     setGatewayLanguage((typeof getSavedLanguage === "function") ? getSavedLanguage() : "en");
+    loadAuthConfig();
     loadPublicCampusStats();
     syncLandingAuthUI(true);
   </script>

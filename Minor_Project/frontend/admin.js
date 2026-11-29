@@ -353,6 +353,135 @@ window.handlePublishNotice = async function(e) {
   document.getElementById("publishNoticeForm").reset();
 };
 
+// Admin-Only Department Staff Onboarding & Directory
+function escapeHtmlSafe(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function clearStaffBanners() {
+  ["staffErrorBanner", "staffSuccessBanner"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add("hidden");
+      el.textContent = "";
+    }
+  });
+}
+
+window.openStaffModal = async function() {
+  clearStaffBanners();
+  const modal = document.getElementById("staffModal");
+  if (modal) modal.classList.remove("hidden");
+  await loadDepartmentStaffList();
+};
+
+window.closeStaffModal = function() {
+  const modal = document.getElementById("staffModal");
+  if (modal) modal.classList.add("hidden");
+};
+
+window.loadDepartmentStaffList = async function() {
+  const listEl = document.getElementById("staffDirectoryList");
+  const badgeEl = document.getElementById("staffCountBadge");
+  if (!listEl) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/auth/admin/staff`, { credentials: "same-origin" });
+    if (res.status === 401) {
+      logout(true);
+      return;
+    }
+    if (!res.ok) throw new Error("Failed to fetch staff directory");
+    const staff = await res.json();
+    if (badgeEl) badgeEl.innerText = String(staff.length);
+
+    if (!staff.length) {
+      listEl.innerHTML = `<p style="margin: 0; font-size: 0.8rem; color: #94a3b8; text-align: center; padding: 12px 0;">No department staff accounts registered yet.</p>`;
+      return;
+    }
+
+    listEl.innerHTML = staff.map(s => {
+      const deptDisp = (typeof tCategory === "function") ? tCategory(s.department_name || "Department") : (s.department_name || "Department");
+      const metaParts = [s.email, s.contact].filter(Boolean).map(escapeHtmlSafe);
+      return `
+        <div style="padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; min-width: 0;">
+          <div style="flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px;">
+              <span style="font-family: var(--font-mono); font-weight: 800; font-size: 0.78rem; color: #6d28d9; background: #f3e8ff; padding: 2px 7px; border-radius: 6px;">${escapeHtmlSafe(s.username)}</span>
+              <strong style="font-size: 0.84rem; color: #0f172a;">${escapeHtmlSafe(s.full_name)}</strong>
+            </div>
+            ${metaParts.length ? `<div style="font-size: 0.74rem; color: #64748b;">${metaParts.join(" &bull; ")}</div>` : ""}
+          </div>
+          <span style="font-size: 0.72rem; font-weight: 700; color: #0284c7; background: #e0f2fe; border: 1px solid #bae6fd; padding: 3px 8px; border-radius: 9999px; flex-shrink: 0;">
+            ${escapeHtmlSafe(deptDisp)}
+          </span>
+        </div>
+      `;
+    }).join("");
+  } catch (err) {
+    listEl.innerHTML = `<p style="margin: 0; font-size: 0.8rem; color: #dc2626; text-align: center; padding: 12px 0;">Unable to load staff directory.</p>`;
+  }
+};
+
+window.handleCreateStaff = async function(e) {
+  e.preventDefault();
+  clearStaffBanners();
+  const errEl = document.getElementById("staffErrorBanner");
+  const okEl = document.getElementById("staffSuccessBanner");
+  const btn = document.getElementById("btnSubmitCreateStaff");
+
+  const payload = {
+    full_name: document.getElementById("staffFullName").value.trim(),
+    department_name: document.getElementById("staffDepartment").value,
+    username: document.getElementById("staffUsername").value.trim().toLowerCase(),
+    password: document.getElementById("staffPassword").value.trim(),
+    email: document.getElementById("staffEmail").value.trim() || null,
+    contact: document.getElementById("staffContact").value.trim() || null,
+  };
+
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/auth/admin/staff`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.status === 401) {
+      logout(true);
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = Array.isArray(data.detail) ? data.detail.map(d => d.msg).join("; ") : (data.detail || "Failed to create department staff ID.");
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      }
+      return;
+    }
+
+    if (okEl) {
+      okEl.textContent = `Department staff ID '${data.username}' created for ${data.department_name}!`;
+      okEl.classList.remove("hidden");
+    }
+    document.getElementById("createStaffForm").reset();
+    await loadDepartmentStaffList();
+    showAdminToast("New Staff Provisioned", `${data.username} (${data.department_name})`);
+  } catch (err) {
+    if (errEl) {
+      errEl.textContent = "Server error while creating staff account.";
+      errEl.classList.remove("hidden");
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+
 window.exportComplaintsCSV = function() {
   window.location.href = `${API_BASE}/complaints/export/csv`;
 };

@@ -15,6 +15,23 @@ class StudentSignupRequest(BaseModel):
     contact: Optional[str] = Field(None, description="Contact number")
     password: str = Field(..., min_length=4, description="Account password")
 
+class AdminSignupRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=100, description="Administrator's full name")
+    username: str = Field(..., min_length=3, max_length=50, description="Unique Admin login username/ID")
+    department_name: Optional[str] = Field("University Administration", max_length=100, description="Office or designation")
+    email: str = Field(..., min_length=5, max_length=100, description="Official university email")
+    contact: Optional[str] = Field(None, max_length=50, description="Office or contact number")
+    password: str = Field(..., min_length=4, max_length=100, description="Account password")
+    admin_code: Optional[str] = Field(None, description="Authorization code when required by server configuration")
+
+class DepartmentStaffCreateRequest(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=100, description="Staff member full name and designation")
+    username: str = Field(..., min_length=3, max_length=50, description="Unique staff login username/ID")
+    department_name: str = Field(..., description="Assigned department queue")
+    email: Optional[str] = Field(None, max_length=100, description="Official campus email")
+    contact: Optional[str] = Field(None, max_length=50, description="Extension or phone")
+    password: str = Field(..., min_length=4, max_length=100, description="Staff account password")
+
 class UserResponse(BaseModel):
     id: int
     username: str

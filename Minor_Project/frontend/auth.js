@@ -215,8 +215,7 @@ async function handleLogin(username, password, expectedRole = null) {
   }
 }
 
-// Strict database-backed student registration handler
-async function handleSignup(payload) {
+async function _submitRegistration(endpoint, payload) {
   clearAuthErrors();
   const tr = (k, fallback) => (typeof t === "function" ? (t(k) || fallback) : fallback);
 
@@ -232,7 +231,7 @@ async function handleSignup(payload) {
   }
 
   try {
-    const res = await fetch(`${API_BASE}/auth/signup`, {
+    const res = await fetch(`${API_BASE}${endpoint}`, {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
@@ -256,6 +255,16 @@ async function handleSignup(payload) {
   } catch (err) {
     showAuthError(tr("auth_err_server_reg", "Unable to reach the CampusVoice registration server. Please ensure the server is running."), false, "signup");
   }
+}
+
+// Strict database-backed student registration handler
+async function handleSignup(payload) {
+  return _submitRegistration("/auth/signup", payload);
+}
+
+// Strict database-backed admin registration handler
+async function handleAdminSignup(payload) {
+  return _submitRegistration("/auth/signup/admin", payload);
 }
 
 // Shared UTC-aware timestamp formatter matching browser local time & active language
