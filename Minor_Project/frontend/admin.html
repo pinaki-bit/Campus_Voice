@@ -6,7 +6,7 @@
   <title>CampusVoice | University Administration Dashboard</title>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261129">
 </head>
 <body style="background-color: var(--bg-subtle); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column;">
 
@@ -299,9 +299,9 @@
   <!-- Real-Time Floating Toast Alert Container -->
   <div id="toastAlertContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 60; display: flex; flex-direction: column; gap: 10px; pointer-events: none;"></div>
 
-  <script src="i18n.js"></script>
-  <script src="auth.js"></script>
-  <script src="admin.js"></script>
+  <script src="i18n.js?v=20261129"></script>
+  <script src="auth.js?v=20261129"></script>
+  <script src="admin.js?v=20261129"></script>
   <script>
     if (typeof applyPageTranslations === "function" && typeof getSavedLanguage === "function") {
       applyPageTranslations(getSavedLanguage());

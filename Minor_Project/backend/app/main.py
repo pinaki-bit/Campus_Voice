@@ -2,7 +2,7 @@ import asyncio
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, Depends
+from fastapi import FastAPI, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from starlette.staticfiles import StaticFiles
@@ -52,6 +52,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_frontend_revalidation_headers(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path.lower()
+    if path in ("/", "/student", "/department", "/admin") or path.endswith((".html", ".js", ".css")):
+        response.headers.setdefault("Cache-Control", "no-cache, must-revalidate")
+    return response
 
 # Mount API endpoints
 app.include_router(auth.router, prefix=f"{settings.API_V1_PREFIX}/auth", tags=["Authentication"])
