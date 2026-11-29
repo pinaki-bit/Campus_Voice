@@ -44,9 +44,12 @@
       <button type="button" class="btn-secondary btn-small" onclick="openQrModal()">
         <i class="fa-solid fa-qrcode" style="color: #0d9488;"></i><span data-i18n="gw_qr_standee">Campus QR Standee</span>
       </button>
-      <button type="button" class="btn-primary btn-small" onclick="openAuthModal('student')"
+      <button type="button" id="gwPrimaryAuthBtn" class="btn-primary btn-small" onclick="openAuthModal('student')"
         data-i18n="gw_student_signin">
         Student Sign In →
+      </button>
+      <button type="button" id="gwSignOutBtn" class="btn-secondary btn-small hidden" onclick="handleGatewaySignOut()" style="color: #dc2626; border-color: #fecaca;">
+        <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="sign_out">Sign Out</span>
       </button>
     </div>
   </header>
@@ -613,34 +616,81 @@
       }
     }
 
+    function renderActiveSessionModalBanner(mode = activeAuthMode) {
+      const activeUser = (typeof getCurrentUser === "function") ? getCurrentUser() : null;
+      const bannerId = mode === "signup" ? "signupErrorBanner" : "authErrorBanner";
+      const banner = document.getElementById(bannerId);
+      if (!banner) return;
+
+      if (activeUser && activeUser.verified_auth) {
+        const tr = (k) => (typeof t === "function" ? t(k) : k);
+        const safeName = String(activeUser.full_name || activeUser.username).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        banner.classList.remove("hidden");
+        banner.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span><i class="fa-solid fa-lock" style="margin-right: 6px;"></i>${tr("auth_signed_in_prefix")} <strong>${safeName}</strong> (${activeUser.role}). ${tr("auth_signed_in_suffix")}</span>
+            <button type="button" class="btn-secondary btn-small" style="padding: 4px 10px; font-size: 0.78rem; color: #dc2626; border-color: #fecaca; background: #ffffff; font-weight: 700;" onclick="signOutFromModal()">
+              <i class="fa-solid fa-right-from-bracket" style="margin-right: 4px;"></i>${tr("sign_out")}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    async function syncLandingAuthUI(verifyWithServer = true) {
+      let user = (typeof getCurrentUser === "function") ? getCurrentUser() : null;
+      if (verifyWithServer && typeof verifyActiveSessionCleanly === "function") {
+        user = await verifyActiveSessionCleanly();
+      }
+      const primaryBtn = document.getElementById("gwPrimaryAuthBtn");
+      const signOutBtn = document.getElementById("gwSignOutBtn");
+      const tr = (k, fb) => (typeof t === "function" ? (t(k) || fb) : fb);
+
+      if (user && user.verified_auth) {
+        if (primaryBtn) {
+          primaryBtn.removeAttribute("data-i18n");
+          const safeName = String(user.full_name || user.username).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          primaryBtn.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square"></i> ${safeName}`;
+          primaryBtn.onclick = () => { window.location.href = getPortalUrl(user.role); };
+        }
+        if (signOutBtn) signOutBtn.classList.remove("hidden");
+      } else {
+        if (primaryBtn) {
+          primaryBtn.setAttribute("data-i18n", "gw_student_signin");
+          primaryBtn.textContent = tr("gw_student_signin", "Student Sign In →");
+          primaryBtn.onclick = () => openAuthModal("student");
+        }
+        if (signOutBtn) signOutBtn.classList.add("hidden");
+      }
+    }
+
+    async function handleGatewaySignOut() {
+      await logout(false);
+      await syncLandingAuthUI(false);
+    }
+
     // Auth Modal Handlers
-    function openAuthModal(role = 'student', mode = 'signin') {
+    async function openAuthModal(role = 'student', mode = 'signin') {
       if (typeof clearAuthErrors === 'function') clearAuthErrors();
       document.getElementById("authModal").classList.remove("hidden");
       selectRole(role);
       setAuthMode(mode);
 
-      const activeUser = (typeof getCurrentUser === "function") ? getCurrentUser() : null;
-      if (activeUser && activeUser.verified_auth) {
-        const tr = (k) => (typeof t === "function" ? t(k) : k);
-        const bannerId = mode === "signup" ? "signupErrorBanner" : "authErrorBanner";
-        const banner = document.getElementById(bannerId);
-        if (banner) {
-          const safeName = String(activeUser.full_name || activeUser.username).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-          banner.classList.remove("hidden");
-          banner.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <span><i class="fa-solid fa-lock" style="margin-right: 6px;"></i>${tr("auth_signed_in_prefix")} <strong>${safeName}</strong> (${activeUser.role}). ${tr("auth_signed_in_suffix")}</span>
-              <button type="button" class="btn-text" style="padding: 0; font-size: 0.8rem; color: #0d9488; font-weight: 700;" onclick="signOutFromModal()">${tr("sign_out")}</button>
-            </div>
-          `;
+      const hadCachedUser = !!(typeof getCurrentUser === "function" && getCurrentUser());
+      if (typeof verifyActiveSessionCleanly === "function") {
+        const verified = await verifyActiveSessionCleanly();
+        if (hadCachedUser && !verified && typeof clearAuthErrors === "function") {
+          clearAuthErrors();
         }
       }
+      renderActiveSessionModalBanner(activeAuthMode);
+      syncLandingAuthUI(false);
     }
 
     async function signOutFromModal() {
       await logout(false);
       clearAuthErrors();
+      await syncLandingAuthUI(false);
     }
 
     function closeAuthModal() {
@@ -673,6 +723,7 @@
         pIn.classList.add("hidden");
         document.getElementById("authModalTitle").innerHTML = `<i class="fa-solid fa-user-plus" style="color: #0d9488;"></i> <span>${tr("auth_modal_register")}</span>`;
       }
+      renderActiveSessionModalBanner(mode);
     }
 
     function selectRole(role) {
@@ -711,6 +762,7 @@
         uLabel.innerText = tr("auth_lbl_admin");
         uInput.placeholder = tr("auth_ph_admin");
       }
+      renderActiveSessionModalBanner(activeAuthMode);
     }
 
     function onSignInSubmit(e) {
@@ -735,13 +787,15 @@
     }
 
     // Student portal entry requires authenticated session (or prompts login)
-    function launchDemoStudent(pendingSection = null) {
+    async function launchDemoStudent(pendingSection = null) {
       if (pendingSection) {
         sessionStorage.setItem("pending_section", pendingSection);
       } else {
         sessionStorage.removeItem("pending_section");
       }
-      const user = (typeof getCurrentUser === "function") ? getCurrentUser() : null;
+      const user = (typeof verifyActiveSessionCleanly === "function")
+        ? await verifyActiveSessionCleanly()
+        : ((typeof getCurrentUser === "function") ? getCurrentUser() : null);
       if (user && user.role === "student" && user.verified_auth === true) {
         window.location.href = getPortalUrl("student");
         return;
@@ -813,6 +867,7 @@
 
     setGatewayLanguage((typeof getSavedLanguage === "function") ? getSavedLanguage() : "en");
     loadPublicCampusStats();
+    syncLandingAuthUI(true);
   </script>
 </body>
 

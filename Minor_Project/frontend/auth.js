@@ -76,8 +76,41 @@ async function verifyServerSession(allowedRoles = []) {
   }
 }
 
+// Verify cached client session against live server cookie; clears stale localStorage automatically
+async function verifyActiveSessionCleanly() {
+  const localUser = getCurrentUser();
+  if (!localUser || !localUser.verified_auth || window.location.protocol === "file:") {
+    return null;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/auth/me`, {
+      method: "GET",
+      credentials: "same-origin"
+    });
+    if (!res.ok) {
+      localStorage.removeItem("campusvoice_user");
+      sessionStorage.removeItem("pending_section");
+      return null;
+    }
+    const serverUser = await res.json();
+    const synced = { ...serverUser, verified_auth: true };
+    localStorage.setItem("campusvoice_user", JSON.stringify(synced));
+    return synced;
+  } catch (err) {
+    return localUser;
+  }
+}
+
+async function signOutFromAuthBanner() {
+  await logout(false);
+  clearAuthErrors();
+  if (typeof syncLandingAuthUI === "function") {
+    await syncLandingAuthUI(false);
+  }
+}
+
 // Inline error helper inside Auth Modal
-function showAuthError(message, suggestSignup = false, panel = "signin") {
+function showAuthError(message, suggestSignup = false, panel = "signin", suggestSignOut = false) {
   const bannerId = panel === "signup" ? "signupErrorBanner" : "authErrorBanner";
   const banner = document.getElementById(bannerId);
   if (!banner) {
@@ -87,7 +120,17 @@ function showAuthError(message, suggestSignup = false, panel = "signin") {
   banner.classList.remove("hidden");
   const safeMsg = String(message).replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const createLbl = (typeof t === "function") ? t("auth_create_account_link") : "Create New Student Registration →";
-  if (suggestSignup && panel === "signin") {
+  const signOutLbl = (typeof t === "function") ? (t("sign_out") || "Sign Out") : "Sign Out";
+  if (suggestSignOut) {
+    banner.innerHTML = `
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <span><i class="fa-solid fa-circle-exclamation" style="margin-right: 6px;"></i>${safeMsg}</span>
+        <button type="button" class="btn-secondary btn-small" style="padding: 4px 10px; font-size: 0.78rem; color: #dc2626; border-color: #fecaca; background: #ffffff; font-weight: 700;" onclick="signOutFromAuthBanner()">
+          <i class="fa-solid fa-right-from-bracket" style="margin-right: 4px;"></i>${signOutLbl}
+        </button>
+      </div>
+    `;
+  } else if (suggestSignup && panel === "signin") {
     banner.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <span><i class="fa-solid fa-circle-exclamation" style="margin-right: 6px;"></i>${safeMsg}</span>
@@ -131,13 +174,14 @@ async function handleLogin(username, password, expectedRole = null) {
   clearAuthErrors();
   const tr = (k, fallback) => (typeof t === "function" ? (t(k) || fallback) : fallback);
 
-  // Enforce single account per active session: require signing out before switching accounts
-  const activeUser = getCurrentUser();
+  // Check server cookie first so stale/expired localStorage never blocks sign-in
+  const activeUser = await verifyActiveSessionCleanly();
   if (activeUser && activeUser.verified_auth) {
     showAuthError(
       `${tr("auth_err_already_signin", "You are currently signed in as")} '${activeUser.full_name}' (${activeUser.role}). ${tr("auth_err_signout_first", "Sign out first before entering another account.")}`,
       false,
-      "signin"
+      "signin",
+      true
     );
     return;
   }
@@ -176,12 +220,13 @@ async function handleSignup(payload) {
   clearAuthErrors();
   const tr = (k, fallback) => (typeof t === "function" ? (t(k) || fallback) : fallback);
 
-  const activeUser = getCurrentUser();
+  const activeUser = await verifyActiveSessionCleanly();
   if (activeUser && activeUser.verified_auth) {
     showAuthError(
       `${tr("auth_err_already_signin", "You are currently signed in as")} '${activeUser.full_name}'. ${tr("auth_err_signout_reg", "Please sign out before registering a new account.")}`,
       false,
-      "signup"
+      "signup",
+      true
     );
     return;
   }
